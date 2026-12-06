@@ -21,3 +21,5 @@ Contract-core (A1): API error mapping by code (Persian messages for every docume
 Access-control v2 (B1): see docs/modules/access-control.md (41 tests).
 
 Taxonomy (B2): see docs/modules/catalog-taxonomy.md (63 tests + shared tree/patch/validator tests).
+
+Media (B3): see docs/modules/media.md (41 tests).

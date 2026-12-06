@@ -19,13 +19,20 @@ import { applyFieldErrors } from '../../shared/forms/apply-field-errors';
 import { FormFieldComponent } from '../../shared/forms/form-field';
 import { blankToNull, changedFields } from '../../shared/forms/patch';
 import { httpUrlValidator } from '../../shared/forms/validators';
+import { ImageFieldComponent } from '../../core/media/image-field';
 import { ButtonComponent } from '../../shared/ui/button';
 import { TaxonomyApi } from './taxonomy.api';
 
 @Component({
   selector: 'app-brand-form-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, FormFieldComponent, ButtonComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    FormFieldComponent,
+    ButtonComponent,
+    ImageFieldComponent,
+  ],
   template: `
     <header class="mb-4 flex items-center gap-3">
       <a
@@ -92,27 +99,21 @@ import { TaxonomyApi } from './taxonomy.api';
             class="w-full rounded-md border border-border bg-background p-3 text-sm"
           ></textarea>
         </app-form-field>
-        <div class="grid gap-x-4 sm:grid-cols-2">
-          <app-form-field
-            label="آدرس لوگو"
-            for="logoUrl"
-            [control]="form.controls.logoUrl"
-            hint="آدرس کامل http(s)"
-          >
-            <input
-              id="logoUrl"
-              formControlName="logoUrl"
-              class="ltr-field h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
-            />
-          </app-form-field>
-          <app-form-field label="متن جایگزین لوگو" for="logoAlt" [control]="form.controls.logoAlt">
-            <input
-              id="logoAlt"
-              formControlName="logoAlt"
-              class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
-            />
-          </app-form-field>
-        </div>
+        <app-image-field
+          label="لوگو"
+          for="logoUrl"
+          [control]="form.controls.logoUrl"
+          [altControl]="form.controls.logoAlt"
+          hint="از کتابخانه رسانه انتخاب کنید یا آدرس کامل http(s) بنویسید."
+        />
+        <app-form-field label="متن جایگزین لوگو" for="logoAlt" [control]="form.controls.logoAlt">
+          <input
+            id="logoAlt"
+            formControlName="logoAlt"
+            class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
+          />
+        </app-form-field>
+
         <h3 class="mb-2 mt-4">سئو</h3>
         <app-form-field
           label="عنوان سئو"
@@ -196,12 +197,10 @@ export class BrandFormPage {
       if (id) {
         this.form.controls.slug.setValidators([Validators.required, Validators.maxLength(280)]);
         this.form.controls.slug.updateValueAndValidity();
-        this.api
-          .brand(Number(id))
-          .subscribe({
-            next: (b) => this.hydrate(b),
-            error: (e: unknown) => this.loadError.set(ApiError.from(e).message),
-          });
+        this.api.brand(Number(id)).subscribe({
+          next: (b) => this.hydrate(b),
+          error: (e: unknown) => this.loadError.set(ApiError.from(e).message),
+        });
       }
       if (!this.store.can({ all: [Permissions.CategoriesWrite] })) this.form.disable();
     });
