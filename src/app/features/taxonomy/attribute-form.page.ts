@@ -256,12 +256,10 @@ export class AttributeFormPage {
     effect(() => {
       const id = this.id();
       if (id)
-        this.api
-          .attribute(Number(id))
-          .subscribe({
-            next: (a) => this.hydrate(a),
-            error: (e: unknown) => this.loadError.set(ApiError.from(e).message),
-          });
+        this.api.attribute(Number(id)).subscribe({
+          next: (a) => this.hydrate(a),
+          error: (e: unknown) => this.loadError.set(ApiError.from(e).message),
+        });
       if (!this.canWrite()) {
         this.form.disable();
         this.rows.disable();

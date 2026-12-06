@@ -52,6 +52,13 @@ export const NAV_ITEMS: readonly NavItem[] = [
     permissions: { all: [Permissions.ProductsRead] },
   },
   {
+    id: 'media',
+    label: 'کتابخانه رسانه',
+    route: '/media',
+    icon: 'image',
+    permissions: { all: [Permissions.MediaWrite] },
+  },
+  {
     id: 'users',
     label: 'کاربران پنل',
     route: '/access/users',

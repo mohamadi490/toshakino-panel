@@ -32,6 +32,7 @@ import { applyFieldErrors } from '../../shared/forms/apply-field-errors';
 import { FormFieldComponent } from '../../shared/forms/form-field';
 import { blankToNull, changedFields, parseBoundedInt } from '../../shared/forms/patch';
 import { httpUrlValidator } from '../../shared/forms/validators';
+import { ImageFieldComponent } from '../../core/media/image-field';
 import { ButtonComponent } from '../../shared/ui/button';
 import { TaxonomyApi } from './taxonomy.api';
 
@@ -42,7 +43,13 @@ function positionValidator(c: AbstractControl): ValidationErrors | null {
 @Component({
   selector: 'app-category-form-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, FormFieldComponent, ButtonComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    FormFieldComponent,
+    ButtonComponent,
+    ImageFieldComponent,
+  ],
   template: `
     <header class="mb-4 flex items-center gap-3">
       <a
@@ -153,31 +160,20 @@ function positionValidator(c: AbstractControl): ValidationErrors | null {
           ></textarea>
         </app-form-field>
 
-        <div class="grid gap-x-4 sm:grid-cols-2">
-          <app-form-field
-            label="آدرس تصویر"
-            for="imageUrl"
-            [control]="form.controls.imageUrl"
-            hint="آدرس کامل http(s)؛ در مرحله رسانه از کتابخانه انتخاب می‌شود."
-          >
-            <input
-              id="imageUrl"
-              formControlName="imageUrl"
-              class="ltr-field h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
-            />
-          </app-form-field>
-          <app-form-field
-            label="متن جایگزین تصویر"
-            for="imageAlt"
-            [control]="form.controls.imageAlt"
-          >
-            <input
-              id="imageAlt"
-              formControlName="imageAlt"
-              class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
-            />
-          </app-form-field>
-        </div>
+        <app-image-field
+          label="تصویر"
+          for="imageUrl"
+          [control]="form.controls.imageUrl"
+          [altControl]="form.controls.imageAlt"
+          hint="از کتابخانه رسانه انتخاب کنید یا آدرس کامل http(s) بنویسید."
+        />
+        <app-form-field label="متن جایگزین تصویر" for="imageAlt" [control]="form.controls.imageAlt">
+          <input
+            id="imageAlt"
+            formControlName="imageAlt"
+            class="h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
+          />
+        </app-form-field>
 
         <h3 class="mb-2 mt-4">سئو</h3>
         <app-form-field
