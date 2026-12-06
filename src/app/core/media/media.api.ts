@@ -51,7 +51,8 @@ export class MediaApi {
   validate(file: File): string | null {
     if (file.size === 0) return 'فایل انتخاب‌شده خالی است.';
     if (file.size > MEDIA_MAX_BYTES) return 'حجم فایل از ۵ مگابایت بیشتر است.';
-    if (file.type && !(MEDIA_ALLOWED_TYPES as readonly string[]).includes(file.type)) return 'فقط تصویر JPEG، PNG، GIF یا WebP مجاز است.';
+    if (file.type && !(MEDIA_ALLOWED_TYPES as readonly string[]).includes(file.type))
+      return 'فقط تصویر JPEG، PNG، GIF یا WebP مجاز است.';
     return null;
   }
 }

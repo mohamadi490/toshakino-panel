@@ -6,6 +6,7 @@ import {
   BRAND_ROUTES,
   CATEGORY_ROUTES,
 } from '../../features/taxonomy/taxonomy.routes';
+import { MEDIA_ROUTES } from '../../features/media/media.routes';
 import { ORDERS_ROUTES } from '../../features/orders/orders.routes';
 import { ICON_NAMES } from '../../shared/ui/icon';
 import { NAV_ITEMS } from './navigation';
@@ -13,6 +14,7 @@ import { NAV_ITEMS } from './navigation';
 /** Lazy feature route trees, keyed by their mount point in app.routes.ts. */
 const FEATURES: Record<string, Route[]> = {
   '/orders': ORDERS_ROUTES,
+  '/media': MEDIA_ROUTES,
   '/catalog/categories': CATEGORY_ROUTES,
   '/catalog/brands': BRAND_ROUTES,
   '/catalog/attributes': ATTRIBUTE_ROUTES,
@@ -40,6 +42,7 @@ describe('navigation consistency', () => {
       'categories',
       'brands',
       'attributes',
+      'media',
       'users',
       'roles',
     ]);

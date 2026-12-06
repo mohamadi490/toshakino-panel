@@ -23,19 +23,45 @@ import { MediaPickerComponent } from './media-picker';
     <app-form-field [label]="label()" [for]="for()" [control]="control()" [hint]="hint()">
       <div class="flex items-start gap-2">
         @if (preview(); as src) {
-          <img [src]="src" alt="" class="size-10 shrink-0 rounded-md border border-border object-cover" referrerpolicy="no-referrer" />
+          <img
+            [src]="src"
+            alt=""
+            class="size-10 shrink-0 rounded-md border border-border object-cover"
+            referrerpolicy="no-referrer"
+          />
         }
-        <input [id]="for()" [formControl]="control()" autocomplete="off" class="ltr-field h-10 w-full rounded-md border border-border bg-background px-3 text-sm" />
+        <input
+          [id]="for()"
+          [formControl]="control()"
+          autocomplete="off"
+          class="ltr-field h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
+        />
         @if (canPick() && control().enabled) {
-          <button type="button" class="h-10 shrink-0 cursor-pointer rounded-md bg-surface-muted px-3 text-sm hover:bg-border" (click)="picking.set(true)">انتخاب از کتابخانه</button>
+          <button
+            type="button"
+            class="h-10 shrink-0 cursor-pointer rounded-md bg-surface-muted px-3 text-sm hover:bg-border"
+            (click)="picking.set(true)"
+          >
+            انتخاب از کتابخانه
+          </button>
         }
         @if (value() && control().enabled) {
-          <button type="button" class="h-10 shrink-0 cursor-pointer rounded-md px-3 text-sm text-danger hover:bg-surface-muted" (click)="clear()">حذف</button>
+          <button
+            type="button"
+            class="h-10 shrink-0 cursor-pointer rounded-md px-3 text-sm text-danger hover:bg-surface-muted"
+            (click)="clear()"
+          >
+            حذف
+          </button>
         }
       </div>
     </app-form-field>
     @if (canPick()) {
-      <app-media-picker [open]="picking()" (picked)="onPicked($event)" (closed)="picking.set(false)" />
+      <app-media-picker
+        [open]="picking()"
+        (picked)="onPicked($event)"
+        (closed)="picking.set(false)"
+      />
     }
   `,
 })
@@ -67,7 +93,10 @@ export class ImageFieldComponent {
     c.markAsDirty();
     c.markAsTouched();
     const alt = this.altControl();
-    if (alt && alt.value.trim() === '' && media.alt) { alt.setValue(media.alt); alt.markAsDirty(); }
+    if (alt && alt.value.trim() === '' && media.alt) {
+      alt.setValue(media.alt);
+      alt.markAsDirty();
+    }
     this.picking.set(false);
   }
 

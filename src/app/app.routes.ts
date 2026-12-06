@@ -34,6 +34,10 @@ export const routes: Routes = [
         loadChildren: () => import('./features/orders/orders.routes').then((m) => m.ORDERS_ROUTES),
       },
       {
+        path: 'media',
+        loadChildren: () => import('./features/media/media.routes').then((m) => m.MEDIA_ROUTES),
+      },
+      {
         path: 'catalog/categories',
         loadChildren: () =>
           import('./features/taxonomy/taxonomy.routes').then((m) => m.CATEGORY_ROUTES),
